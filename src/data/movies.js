@@ -1,4 +1,4 @@
-export const ALL_MOVIES = {
+export let ALL_MOVIES = {
   items: [
     {
       id: 1,
@@ -34,4 +34,19 @@ export const ALL_MOVIES = {
       inTheaters: true,
     },
   ],
+};
+
+export const addMovie = (movie) => {
+  ALL_MOVIES.items.push(movie);
+};
+
+export const updateMovie = (movie) => {
+  const index = ALL_MOVIES.items.findIndex((m) => m.id === movie.id);
+  if (index !== -1) {
+    ALL_MOVIES.items[index] = movie;
+  }
+};
+
+export const deleteMovie = (movie) => {
+  ALL_MOVIES.items = ALL_MOVIES.items.filter((m) => m.id !== movie.id);
 };

@@ -14,7 +14,15 @@ export default function App() {
         isOpen={showMovieForm}
         title={currentMovie?.id ? "Edit Movie" : "Add Movie"}
       >
-        <MovieForm />
+        <MovieForm
+          movie={currentMovie}
+          onSave={(data) => {
+            console.log("Movie saved:", data);
+          }}
+          onCancel={() => {
+            console.log("Movie form cancelled");
+          }}
+        />
       </Modal>
       <div className="movie-list">
         {movies.map((movie) => {
